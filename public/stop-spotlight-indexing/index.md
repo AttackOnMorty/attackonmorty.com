@@ -18,7 +18,7 @@ Spotlight indexes files when they're created or changed. Coding agents create a 
 
 Hidden folders that start with a dot, like `~/.claude` or `~/.codex`, are already skipped. I checked this too. So you don't need to add those.
 
-In my test, Search Privacy cut Spotlight's CPU by 96%, from about 30% extra to about 1%. The downside is that files in those folders won't show up in Spotlight search.
+In my test, Search Privacy cut Spotlight's CPU by 96%, from about 30% extra to about 1%. The downside is that files in those folders won't show up in Spotlight search, or in apps that use it, like Raycast.
 
 ## The experiment
 
