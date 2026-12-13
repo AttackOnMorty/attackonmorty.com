@@ -67,4 +67,4 @@ Each row is one run. The three runs of each setting are close, so the result isn
 
 This test covers one Mac, one repo, and only the busiest part of a task. So over a whole day, Spotlight adds less than 30%.
 
-Script and data: [bench.py](/spotlight-vs-ai-agents/bench.py), [results.jsonl](/spotlight-vs-ai-agents/results.jsonl), and [results-dot-folder.jsonl](/spotlight-vs-ai-agents/results-dot-folder.jsonl) for the hidden folder check. You need git, pnpm and Python 3. If you run it on your Mac, I'd like to see your numbers.
+Script and data: [bench.py](/stop-spotlight-indexing/bench.py), [results.jsonl](/stop-spotlight-indexing/results.jsonl), and [results-dot-folder.jsonl](/stop-spotlight-indexing/results-dot-folder.jsonl) for the hidden folder check. You need git, pnpm and Python 3. If you run it on your Mac, I'd like to see your numbers.
