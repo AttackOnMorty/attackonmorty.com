@@ -8,7 +8,7 @@ spoiler: "Spotlight uses extra CPU indexing the files your AI agents write. Addi
 
 ## The problem
 
-When I run coding agents, my MacBook heats up and the fans get loud. Part of it is Spotlight.
+When I run coding agents, my MacBook Pro heats up and the fans get loud. Part of it is Spotlight.
 
 Spotlight indexes files when they're created or changed. Coding agents create a lot of files. For example, a task can create a <Term word="git worktree">A second working copy of the same repo in its own folder. Several agents can each work on their own branch at the same time.</Term>, install dependencies and build. That's thousands of files. To test this, I ran these steps four times in parallel on the vuejs/core repo, like four agents would. Spotlight added about 30% on top of the CPU these steps used.
 
