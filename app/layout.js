@@ -7,7 +7,7 @@ import './fonts/kevin-sans.css';
 import './global.css';
 
 export const metadata = {
-  metadataBase: new URL('https://attackonmorty.com'),
+  metadataBase: new URL('https://www.attackonmorty.com'),
 };
 
 const Activity = Symbol.for('react.activity');

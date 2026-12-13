@@ -9,126 +9,100 @@ export const size = {
 
 export const contentType = "image/png";
 
+// Colors and fonts follow the Looseleaf theme in app/global.css.
+const paper = "#f8f5ee";
+const ink = "#2a2420";
+const pencil = "#5a554e";
+const bubblegum = "#f38bb8";
+const grape = "#8f6fd6";
+
+function Brand({ fontSize, offset }) {
+  return (
+    <span
+      style={{
+        fontWeight: 700,
+        fontSize,
+        color: bubblegum,
+        textShadow: `${offset}px ${offset}px 0 ${grape}`,
+      }}
+    >
+      AttackOnMorty
+    </span>
+  );
+}
+
+function Byline({ fontSize, avatarSize, avatar }) {
+  return (
+    <span style={{ display: "flex", alignItems: "center", fontSize, color: pencil }}>
+      <img
+        alt="Luke Mao"
+        src={avatar}
+        style={{
+          height: avatarSize,
+          width: avatarSize,
+          borderRadius: "50%",
+          marginRight: 20,
+        }}
+      />
+      by Luke Mao
+    </span>
+  );
+}
+
 export async function generateHomeImage() {
+  const avatar = await avatarDataUrl;
   return generateImage(
     <div
       style={{
         display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 60,
         width: "100%",
         height: "100%",
-        backgroundColor: "rgb(40, 44, 53)",
-        color: "white",
+        backgroundColor: paper,
+        color: ink,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          fontSize: 150,
-          width: "100%",
-          height: "100%",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: 80,
-        }}
-      >
-        <span
-          style={{
-            backgroundImage: "linear-gradient(45deg, #ffb3d8, #cbb6ff)",
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            color: "transparent",
-          }}
-        >
-          AttackOnMorty
-        </span>
-        <span
-          style={{
-            fontFamily: "Merriweather",
-            fontStyle: "italic",
-            fontSize: 60,
-            alignItems: "center",
-          }}
-        >
-          by
-          <img
-            alt="Dan Abramov"
-            src="https://github.com/gaearon.png"
-            style={{
-              height: 120,
-              width: 120,
-              borderRadius: "50%",
-              marginLeft: 20,
-            }}
-          />
-        </span>
-      </div>
+      <Brand fontSize={115} offset={5} />
+      <Byline fontSize={50} avatarSize={110} avatar={avatar} />
     </div>,
   );
 }
 
 export async function generatePostImage({ title }) {
+  const avatar = await avatarDataUrl;
   return generateImage(
     <div
       style={{
-        padding: 40,
+        padding: 60,
         display: "flex",
         flexDirection: "column",
         width: "100%",
         height: "100%",
-        backgroundColor: "rgb(40, 44, 53)",
-        color: "white",
+        backgroundColor: paper,
+        color: ink,
       }}
     >
       <div
         style={{
           display: "flex",
-          fontSize: 40,
           width: "100%",
           justifyContent: "space-between",
           alignItems: "center",
-          paddingBottom: 20,
         }}
       >
-        <span
-          style={{
-            backgroundImage: "linear-gradient(45deg, #ffb3d8, #cbb6ff)",
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            color: "transparent",
-            fontSize: 60,
-          }}
-        >
-          AttackOnMorty
-        </span>
-        <span
-          style={{
-            fontFamily: "Merriweather",
-            fontStyle: "italic",
-            fontSize: 35,
-            alignItems: "center",
-          }}
-        >
-          by
-          <img
-            alt="Dan Abramov"
-            src="https://github.com/gaearon.png"
-            style={{
-              height: 80,
-              width: 80,
-              borderRadius: "50%",
-              marginLeft: 20,
-            }}
-          />
-        </span>
+        <Brand fontSize={56} offset={3} />
+        <Byline fontSize={34} avatarSize={72} avatar={avatar} />
       </div>
       <div
         style={{
-          fontSize: 90,
+          fontSize: 88,
+          lineHeight: 1.2,
           display: "flex",
           alignItems: "center",
           flex: 1,
-          paddingBottom: 30,
         }}
       >
         {title}
@@ -142,33 +116,23 @@ async function generateImage(jsx) {
     ...size,
     fonts: [
       {
-        name: "Montserrat",
-        data: await montserratExtraBold,
+        name: "Kevin Sans",
+        data: await kevinSansRegular,
         style: "normal",
-        weight: 900,
+        weight: 400,
       },
       {
-        name: "Merriweather",
-        data: await merriweatherRegular,
+        name: "Kevin Sans",
+        data: await kevinSansBold,
         style: "normal",
-        weight: 500,
-      },
-      {
-        name: "Merriweather",
-        data: await merriweatherItalic,
-        style: "italic",
-        weight: 500,
+        weight: 700,
       },
     ],
   });
 }
 
-const montserratExtraBold = readFile(
-  join(process.cwd(), "og/Montserrat-ExtraBold.ttf"),
-);
-const merriweatherRegular = readFile(
-  join(process.cwd(), "og/Merriweather-Regular.ttf"),
-);
-const merriweatherItalic = readFile(
-  join(process.cwd(), "og/Merriweather-Italic.ttf"),
+const kevinSansRegular = readFile(join(process.cwd(), "og/KevinSans-Regular.ttf"));
+const kevinSansBold = readFile(join(process.cwd(), "og/KevinSans-Bold.ttf"));
+const avatarDataUrl = readFile(join(process.cwd(), "public/avi.jpg")).then(
+  (data) => `data:image/jpeg;base64,${data.toString("base64")}`,
 );
